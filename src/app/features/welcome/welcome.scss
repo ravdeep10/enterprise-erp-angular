@@ -1,0 +1,18 @@
+.welcome {
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  min-height: 100vh;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+p {
+  color: #4b5563;
+}

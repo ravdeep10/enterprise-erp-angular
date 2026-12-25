@@ -29,5 +29,6 @@ describe('AppConfigService', () => {
     http.expectOne('config.json').flush({ apiUrl: 'https://api.test' });
 
     expect(result).toEqual({ apiUrl: 'https://api.test' });
+    expect(service.apiUrl).toBe('https://api.test');
   });
 });

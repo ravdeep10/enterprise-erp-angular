@@ -11,6 +11,10 @@ export class AppConfigService {
   private readonly http = inject(HttpClient);
   private config: AppConfig = { apiUrl: '' };
 
+  get apiUrl(): string {
+    return this.config.apiUrl;
+  }
+
   loadConfiguration(): Observable<AppConfig> {
     return this.http
       .get<AppConfig>('config.json')
