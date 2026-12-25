@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { map, Observable, tap, timeout } from 'rxjs';
+
+const CONFIG_TIMEOUT_MS = 10_000;
 
 export interface AppConfig {
   apiUrl: string;
@@ -16,8 +18,18 @@ export class AppConfigService {
   }
 
   loadConfiguration(): Observable<AppConfig> {
-    return this.http
-      .get<AppConfig>('config.json')
-      .pipe(tap((config) => (this.config = config)));
+    return this.http.get<unknown>('config.json').pipe(
+      timeout(CONFIG_TIMEOUT_MS),
+      map(parseConfig),
+      tap((config) => (this.config = config)),
+    );
   }
+}
+
+function parseConfig(value: unknown): AppConfig {
+  const apiUrl = (value as Partial<AppConfig> | null)?.apiUrl;
+  if (typeof apiUrl !== 'string' || !apiUrl) {
+    throw new Error('Invalid config.json: "apiUrl" must be a non-empty string.');
+  }
+  return { apiUrl };
 }
